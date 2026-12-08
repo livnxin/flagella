@@ -25,7 +25,7 @@ terraform {
 }
 
 resource "talos_machine_secrets" "aws_machine_secret" {
-  talos_version = "v1.13.7"
+  talos_version = "v1.14.7"
 }
 
 
@@ -42,7 +42,7 @@ data "talos_machine_configuration" "control" {
   cluster_endpoint = local.cluster_endpoint
   machine_secrets  = talos_machine_secrets.aws_machine_secret.machine_secrets
 
-  talos_version = "v1.13.7"
+  talos_version = "v1.14.7"
   machine_type  = "controlplane"
   examples      = false
   docs          = false
@@ -77,7 +77,7 @@ data "talos_machine_configuration" "worker" {
   cluster_name     = var.cluster_name
   cluster_endpoint = local.cluster_internal_endpoint
   machine_secrets  = talos_machine_secrets.aws_machine_secret.machine_secrets
-  talos_version    = "v1.13.7"
+  talos_version    = "v1.14.7"
   machine_type     = "worker"
   examples         = false
   docs             = false
