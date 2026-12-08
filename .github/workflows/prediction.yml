@@ -1,4 +1,4 @@
-name: Build and Publish Prediction Containers
+name: Build and Publish Prediction Container
 
 on:
   workflow_dispatch:
