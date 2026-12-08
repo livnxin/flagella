@@ -15,6 +15,7 @@ locals {
     "kubeprism"  = 7445
     "apiserver"  = 6443
     "apid"       = 50000
+    "trustd"     = 50001
   }
   worker_self = {
     "kubelet"   = 10250
