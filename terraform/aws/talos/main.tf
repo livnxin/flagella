@@ -9,7 +9,7 @@ terraform {
 
     talos = {
       source  = "siderolabs/talos"
-      version = "0.12.0-alpha.3"
+      version = "0.12.0"
     }
   }
 
@@ -83,7 +83,7 @@ data "talos_machine_configuration" "worker" {
   docs             = false
   config_patches   = [for c in local.common_machine_configs : yamlencode(c)]
 
-  depends_on = [talos_machine_bootstrap.control]
+  depends_on = [talos_cluster.this]
 }
 
 
@@ -96,21 +96,28 @@ resource "talos_machine_configuration_apply" "control" {
   endpoint = var.controlplane_ip
 }
 
-
-
-resource "talos_machine_bootstrap" "control" {
-  depends_on = [
-    talos_machine_configuration_apply.control
-  ]
-  endpoint             = var.controlplane_ip
+resource "talos_cluster" "this" {
+  depends_on           = [talos_machine_configuration_apply.control]
   node                 = var.controlplane_ip
   client_configuration = data.talos_client_configuration.this.client_configuration
+  kubernetes_version   = "v1.21.0"
 }
+
+
+# resource "talos_machine_bootstrap" "control" {
+#   depends_on = [
+#     talos_machine_configuration_apply.control
+#   ]
+  
+#   node                 = var.controlplane_ip
+#   client_configuration = data.talos_client_configuration.this.client_configuration
+# }
 
 data "talos_cluster_kubeconfig" "this" {
   depends_on = [
-    talos_machine_bootstrap.control
+    talos_cluster.this
   ]
   client_configuration = data.talos_client_configuration.this.client_configuration
   node                 = var.controlplane_ip
+  endpoint = var.controlplane_ip
 }
