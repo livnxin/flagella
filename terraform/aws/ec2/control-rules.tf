@@ -51,19 +51,6 @@ resource "aws_vpc_security_group_ingress_rule" "ingress_maintainer" {
   }
 }
 
-resource "aws_vpc_security_group_ingress_rule" "ingress_maintainer_v6" {
-  security_group_id = local.control_group_id
-
-  cidr_ipv6   = var.ssh_ingress_cidr6
-  from_port   = each.value
-  ip_protocol = "tcp"
-  to_port     = each.value
-  for_each = {
-    "kube-apiserver" = 6443
-    "apid"           = 50000
-  }
-}
-
 resource "aws_vpc_security_group_ingress_rule" "apid_internal" {
   security_group_id = local.control_group_id
 

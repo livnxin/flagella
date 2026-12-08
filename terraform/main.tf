@@ -87,7 +87,6 @@ module "ec2" {
   control_subnet_id = module.vpc.control_subnet_id
   worker_subnet_id  = module.vpc.worker_subnet_id
   ssh_ingress_cidr  = var.ssh_ingress_cidr
-  ssh_ingress_cidr6 = var.ssh_ingress_cidr6
 
   instance_type = var.aws_instance_type
   talos_ami_id  = var.talos_ami_id
