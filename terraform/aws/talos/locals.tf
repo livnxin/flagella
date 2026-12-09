@@ -5,13 +5,13 @@ locals {
   common_machine_configs = [
     {
       apiVersion = "v1alpha1"
-      kind = "KubeProxyConfig"
-      enabled = false
+      kind       = "KubeProxyConfig"
+      enabled    = false
     },
     {
       apiVersion = "v1alpha1"
-      kind = "KubeFlannelCNIConfig"
-      "$patch" = "delete"
+      kind       = "KubeFlannelCNIConfig"
+      "$patch"   = "delete"
     },
   ]
 }
