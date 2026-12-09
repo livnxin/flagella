@@ -16,6 +16,10 @@ resource "aws_instance" "controlplane" {
     volume_type = "gp3"
   }
 
+  credit_specification {
+    cpu_credits = "standard"
+  }
+
   tags = {
     Name = "${var.environment}-controlplane"
     Role = "controlplane"
@@ -70,6 +74,10 @@ resource "aws_launch_template" "talos_worker" {
     security_groups = [
       local.worker_group_id, local.cillium_group_id, local.common_id
     ]
+  }
+
+  credit_specification {
+    cpu_credits = "standard"
   }
 
   block_device_mappings {

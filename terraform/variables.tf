@@ -23,9 +23,9 @@ variable "aws_instance_type" {
 }
 
 variable "talos_ami_id" {
-  description = "Talos AMI ID for the region. Default is v.1.13.7 amd64 for Singapore Region"
+  description = "Talos AMI ID for the region. Default is v.1.14.7 amd64 for AP-southeast-1"
   type        = string
-  default     = "ami-0993d3366ebd9fb78"
+  default     = "ami-08f7890aef6903407"
 }
 
 variable "ssh_key_name" {

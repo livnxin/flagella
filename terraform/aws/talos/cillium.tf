@@ -4,8 +4,8 @@ data "helm_template" "cilium" {
   repository = "https://helm.cilium.io"
   chart      = "cilium"
   # renovate: datasource=helm depName=cilium registryUrl=https://helm.cilium.io
-  version      = "1.19.4"
-  kube_version = "1.21.0"
+  version      = "1.20.5"
+  kube_version = "1.37.0"
   api_versions = []
   set = [
     {
@@ -81,15 +81,15 @@ data "helm_template" "cilium" {
       value = "true"
     },
     {
-      name = "gatewayAPI.enabled"
+      name  = "gatewayAPI.enabled"
       value = "true"
     },
     {
-      name = "gatewayAPI.enableAlpn"
+      name  = "gatewayAPI.enableAlpn"
       value = "true"
     },
     {
-      name = "gatewayAPI.enableAppProtocol"
+      name  = "gatewayAPI.enableAppProtocol"
       value = "true"
     }
   ]
