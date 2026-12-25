@@ -12,16 +12,6 @@ terraform {
       version = "0.12.0"
     }
   }
-
-  # Uncomment after bootstrapping the state backend module once
-  # (chicken-and-egg problem: the backend itself can't use remote state).
-  # backend "s3" {
-  #   bucket         = ""
-  #   key            = "k0s-canary/terraform.tfstate"
-  #   region         = ""
-  #   dynamodb_table = ""
-  #   encrypt        = true
-  # }
 }
 
 resource "talos_machine_secrets" "aws_machine_secret" {
@@ -32,7 +22,7 @@ resource "talos_machine_secrets" "aws_machine_secret" {
 
 data "talos_client_configuration" "this" {
   cluster_name         = var.cluster_name
-  nodes                = [var.controlplane_ip]
+  nodes                = [var.controlplane_private_ip]
   endpoints            = [var.controlplane_ip]
   client_configuration = talos_machine_secrets.aws_machine_secret.client_configuration
 }
@@ -83,7 +73,7 @@ data "talos_machine_configuration" "worker" {
   docs             = false
   config_patches   = [for c in local.common_machine_configs : yamlencode(c)]
 
-  depends_on = [talos_cluster.this]
+  depends_on = [talos_machine_bootstrap.control]
 }
 
 
@@ -96,18 +86,21 @@ resource "talos_machine_configuration_apply" "control" {
   endpoint = var.controlplane_ip
 }
 
-resource "talos_cluster" "this" {
-  depends_on           = [talos_machine_configuration_apply.control]
-  node                 = var.controlplane_ip
+resource "talos_machine_bootstrap" "control" {
+  depends_on = [
+    talos_machine_configuration_apply.control
+  ]
+
+  node                 = var.controlplane_private_ip
+  endpoint             = var.controlplane_ip
   client_configuration = data.talos_client_configuration.this.client_configuration
-  kubernetes_version   = "v1.21.0"
 }
 
 data "talos_cluster_kubeconfig" "this" {
   depends_on = [
-    talos_cluster.this
+    talos_machine_bootstrap.control
   ]
   client_configuration = data.talos_client_configuration.this.client_configuration
-  node                 = var.controlplane_ip
+  node                 = var.controlplane_private_ip
   endpoint             = var.controlplane_ip
 }
