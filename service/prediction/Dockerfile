@@ -35,6 +35,8 @@ COPY --from=builder /code/.venv /code/.venv
 
 # Copy your application source code
 COPY ./app /code/app
+COPY ./static /code/static
+COPY ./templates /code/templates
 
 # Remove pip and its vendored dependencies by deleting the files
 RUN rm -rf /usr/local/lib/python3.13/site-packages/pip \
