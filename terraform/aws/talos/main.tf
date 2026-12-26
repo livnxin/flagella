@@ -47,6 +47,12 @@ data "talos_machine_configuration" "control" {
         link       = "eth0"
         name       = var.controlplane_ip
       }),
+      #   yamlencode(
+      # {
+      #   apiVersion = "v1alpha1"
+      #   kind       = "KubeProxyConfig"
+      #   enabled    = false
+      # }),
       yamlencode({
         cluster = {
           inlineManifests = [
@@ -82,8 +88,7 @@ resource "talos_machine_configuration_apply" "control" {
   client_configuration        = data.talos_client_configuration.this.client_configuration
   machine_configuration_input = data.talos_machine_configuration.control.machine_configuration
   node                        = var.controlplane_private_ip
-
-  endpoint = var.controlplane_ip
+  endpoint                    = var.controlplane_ip
 }
 
 resource "talos_machine_bootstrap" "control" {
@@ -94,6 +99,15 @@ resource "talos_machine_bootstrap" "control" {
   node                 = var.controlplane_private_ip
   endpoint             = var.controlplane_ip
   client_configuration = data.talos_client_configuration.this.client_configuration
+}
+
+data "talos_cluster_health" "this" {
+  depends_on = [talos_machine_bootstrap.control]
+
+  client_configuration = data.talos_client_configuration.this.client_configuration
+
+  control_plane_nodes = [var.controlplane_private_ip]
+  endpoints           = [var.controlplane_ip]
 }
 
 data "talos_cluster_kubeconfig" "this" {
