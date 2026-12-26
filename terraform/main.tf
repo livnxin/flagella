@@ -54,6 +54,8 @@ provider "flux" {
 
 module "namespace" {
   source = "./kubernetes/namespace"
+
+  depends_on = [module.talos, module.ec2]
 }
 
 module "talos" {
@@ -70,6 +72,8 @@ module "cloudflare" {
   cloudflare_account_id = var.cloudflare_account_id
   cloudflare_zone_id    = var.cloudflare_zone_id
   cloudflared_namespace = module.namespace.cloudflare_namespace
+
+  depends_on = [module.ec2, module.talos, module.namespace]
 }
 
 module "vpc" {
@@ -115,7 +119,7 @@ output "kubeconfig" {
 }
 
 resource "flux_bootstrap_git" "this" {
-  depends_on = [module.ec2, module.talos]
+  depends_on = [module.ec2, module.talos, module.namespace]
 
   embedded_manifests = true
   path               = "flux/"
