@@ -37,7 +37,8 @@ locals {
     "ntp" = 123
   }
   common_tcp = {
-    "dns"   = 53
-    "https" = 443
+    "dns"    = 53
+    "https"  = 443
+    "nts-ke" = 4460
   }
 }
