@@ -8,8 +8,9 @@ authors = [
 ]
 requires-python = ">=3.13"
 dependencies = [
-    "langchain>=1.7.1",
+    "langchain[mcp]>=1.7.1",
     "langchain-ollama>=1.2.0",
+    "fastmcp>=4.2.11",
 ]
 
 [project.scripts]
