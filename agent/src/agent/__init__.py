@@ -26,12 +26,12 @@ async def main():
         agent = create_agent(
             model="ollama:qwen3.5:2b",
             tools=tools,
-            system_prompt="You are a helpful assistant",
+            system_prompt="You are a code reviewer for a github repository. Any finding are to be made as github issues",
         )
         result = agent.invoke(
             {
                 "messages": [
-                    {"role": "user", "content": "What's the weather in San Francisco?"}
+                    {"role": "user", "content": "Please review"}
                 ]
             }
         )
